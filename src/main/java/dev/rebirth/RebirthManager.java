@@ -30,9 +30,10 @@ public final class RebirthManager {
             for (ServerWorld w : server.getWorlds()) {
                 // remove orphaned display entities left behind by a crash mid-animation
                 try {
-                    server.getCommandManager().executeWithPrefix(server.getCommandSource().withSilent(),
-                            "execute in " + w.getRegistryKey().getValue()
-                                    + " run kill @e[type=minecraft:block_display,tag=rebirth_fx]");
+                    server.getCommandManager().getDispatcher().execute(
+        "execute in " + w.getRegistryKey().getValue()
+                + " run kill @e[type=minecraft:block_display,tag=rebirth_fx]",
+        server.getCommandSource().withSilent());
                 } catch (Exception ignored) {
                 }
             }
