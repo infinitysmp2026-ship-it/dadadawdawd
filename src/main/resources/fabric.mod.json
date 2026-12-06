@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "rebirth",
+  "version": "${version}",
+  "name": "Rebirth Mod",
+  "description": "Cinematic supernatural revival of real players: /rebirth start <player>",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.rebirth.RebirthMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
