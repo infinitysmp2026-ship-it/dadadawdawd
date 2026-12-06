@@ -14,7 +14,7 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.packet.s2c.play.BlockUpdateS2CPacket;
-import net.minecraft.network.packet.s2c.play.HurtAnimationS2CPacket;
+import net.minecraft.network.packet.s2c.play.DamageTiltS2CPacket;
 import net.minecraft.network.packet.s2c.play.SubtitleS2CPacket;
 import net.minecraft.network.packet.s2c.play.TitleFadeS2CPacket;
 import net.minecraft.network.packet.s2c.play.TitleS2CPacket;
@@ -564,8 +564,9 @@ public class RebirthSequence {
 
     private void cmd(String command) {
         try {
-            server.getCommandManager().executeWithPrefix(server.getCommandSource().withSilent(),
-                    "execute in " + worldKey.getValue() + " run " + command);
+            server.getCommandManager().getDispatcher().execute(
+        "execute in " + worldKey.getValue() + " run " + command,
+        server.getCommandSource().withSilent());
         } catch (Exception e) {
             RebirthMod.LOGGER.warn("Rebirth fx command failed: {}", command, e);
         }
@@ -628,7 +629,7 @@ public class RebirthSequence {
     private void shake(double radius) {
         if (!cfg.cameraEffects) return;
         for (ServerPlayerEntity v : viewers(radius)) {
-            v.networkHandler.sendPacket(new HurtAnimationS2CPacket(v.getId(), rng.nextFloat() * 360f));
+            v.networkHandler.sendPacket(new DamageTiltS2CPacket(v.getId(), rng.nextFloat() * 360f)
         }
     }
 
