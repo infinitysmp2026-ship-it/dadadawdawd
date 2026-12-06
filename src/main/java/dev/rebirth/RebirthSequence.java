@@ -629,7 +629,7 @@ public class RebirthSequence {
     private void shake(double radius) {
         if (!cfg.cameraEffects) return;
         for (ServerPlayerEntity v : viewers(radius)) {
-            v.networkHandler.sendPacket(new DamageTiltS2CPacket(v.getId(), rng.nextFloat() * 360f)
+            v.networkHandler.sendPacket(new DamageTiltS2CPacket(v.getId(), rng.nextFloat() * 360f));
         }
     }
 
